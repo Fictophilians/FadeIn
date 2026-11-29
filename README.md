@@ -13,8 +13,8 @@ Android.
 | Bagian | Teknologi |
 |---|---|
 | Bahasa backend | JavaScript (ES Modules) |
-| Framework | Express.js 5 |
-| Database | MySQL 8 (`db_fadein`) |
+| Framework | Express.js  |
+| Database | MySQL  (`db_fadein`) |
 | Autentikasi | JWT (JSON Web Token) + bcryptjs |
 | Upload foto | Multer (memory storage) + Cloudinary |
 | Deploy backend | Vercel (serverless) |
