@@ -14,7 +14,7 @@ Android.
 |---|---|
 | Bahasa backend | JavaScript (ES Modules) |
 | Framework | Express.js  |
-| Database | MySQL  (`db_fadein`) |
+| Database | MySQL |
 | Autentikasi | JWT (JSON Web Token) + bcryptjs |
 | Upload foto | Multer (memory storage) + Cloudinary |
 | Deploy backend | Vercel (serverless) |
