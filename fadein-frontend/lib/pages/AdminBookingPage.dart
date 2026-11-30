@@ -110,27 +110,13 @@ class AdminBookingPageState extends State<AdminBookingPage> {
       if (!yakin || !mounted) return;
     }
 
-    setState(() => idDiproses = booking.id);
-
-    try {
-      await Apiservice.patch('/bookings/${booking.id}/status', {
+    await _jalankan(
+      booking.id,
+      () => Apiservice.patch('/bookings/${booking.id}/status', {
         'status': tujuan.value,
-      });
-
-      if (!mounted) return;
-
-      Pesan.sukses(context, t.statusDiubah(t.status(tujuan)));
-      setState(() => idDiproses = null);
-      await muatData();
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() => idDiproses = null);
-      Pesan.gagal(context, e.message);
-    } catch (e) {
-      if (!mounted) return;
-      setState(() => idDiproses = null);
-      Pesan.gagal(context, '$e');
-    }
+      }),
+      t.statusDiubah(t.status(tujuan)),
+    );
   }
 
   Future<void> batalkan(Booking booking) async {
@@ -151,20 +137,30 @@ class AdminBookingPageState extends State<AdminBookingPage> {
 
     if (!yakin || !mounted) return;
 
-    setState(() => idDiproses = booking.id);
+    await _jalankan(
+      booking.id,
+      () => Apiservice.patch('/bookings/${booking.id}/cancel', {}),
+      t.bookingDibatalkan,
+    );
+  }
+
+  /// Kirim satu aksi status: tombol dikunci selama request, hasilnya
+  /// ditampilkan sebagai toast, lalu daftar dimuat ulang dari server.
+  Future<void> _jalankan(
+    int id,
+    Future<dynamic> Function() aksi,
+    String pesanSukses,
+  ) async {
+    setState(() => idDiproses = id);
 
     try {
-      await Apiservice.patch('/bookings/${booking.id}/cancel', {});
+      await aksi();
 
       if (!mounted) return;
 
-      Pesan.sukses(context, t.bookingDibatalkan);
+      Pesan.sukses(context, pesanSukses);
       setState(() => idDiproses = null);
       await muatData();
-    } on ApiException catch (e) {
-      if (!mounted) return;
-      setState(() => idDiproses = null);
-      Pesan.gagal(context, e.message);
     } catch (e) {
       if (!mounted) return;
       setState(() => idDiproses = null);

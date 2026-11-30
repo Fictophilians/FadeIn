@@ -132,7 +132,7 @@ class HomeHeader extends StatelessWidget {
   }
 
   Widget _foto() {
-    if (photoUrl == null) {
+    if (photoUrl == null || photoUrl!.isEmpty) {
       return Image.asset(_fallback, width: 44, height: 44, fit: BoxFit.cover);
     }
     return Image.network(

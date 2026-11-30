@@ -339,14 +339,14 @@ class _FormLayananState extends State<_FormLayanan> {
   }
 
   /// Validasi angka bulat lebih dari 0 — aturan yang sama dengan backend.
-  String? _validasiAngka(BahasaData t, String? v, {int batasAtas = 0}) {
+  String? _validasiAngka(BahasaData t, String? v, {required int batasAtas}) {
     final teks = (v ?? '').trim();
     if (teks.isEmpty) return t.wajibDiisi;
 
     final angka = int.tryParse(teks);
     if (angka == null) return t.harusAngkaBulat;
     if (angka <= 0) return t.harusLebihDari0;
-    if (batasAtas > 0 && angka > batasAtas) return t.maksimal(batasAtas);
+    if (angka > batasAtas) return t.maksimal(batasAtas);
     return null;
   }
 

@@ -350,24 +350,20 @@ class _FormBarberState extends State<_FormBarber> {
     try {
       final nama = _nama.text.trim();
       final deskripsi = _deskripsi.text.trim();
+      // endpoint dan isi form sama untuk tambah maupun edit; hanya verb-nya
+      // yang berbeda
+      final endpoint = _modeEdit ? '/barbers/${widget.barber!.id}' : '/barbers';
 
       if (_fotoBaru == null) {
         // tanpa foto: JSON biasa, field foto tidak disentuh
+        final data = {'name': nama, 'description': deskripsi};
         if (_modeEdit) {
-          await Apiservice.put('/barbers/${widget.barber!.id}', {
-            'name': nama,
-            'description': deskripsi,
-          });
+          await Apiservice.put(endpoint, data);
         } else {
-          await Apiservice.post('/barbers', {
-            'name': nama,
-            'description': deskripsi,
-          });
+          await Apiservice.post(endpoint, data);
         }
       } else {
         // dengan foto: multipart, field teks ikut dikirim sebagai `fields`
-        final endpoint =
-            _modeEdit ? '/barbers/${widget.barber!.id}' : '/barbers';
         await Apiservice.upload(
           endpoint,
           _fotoBaru!,

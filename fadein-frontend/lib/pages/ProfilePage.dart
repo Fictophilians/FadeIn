@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:fadein_app/constants/app_colors.dart';
 import 'package:fadein_app/constants/theme.dart';
 import 'package:fadein_app/models/User.dart';
@@ -100,7 +98,7 @@ class ProfilePageState extends State<ProfilePage> {
     try {
       final data = await Apiservice.upload(
         '/users/photo',
-        Uint8List.fromList(bytes),
+        bytes,
         filename: berkas.name,
         mimeType: berkas.mimeType ?? 'image/jpeg',
         // backend mendaftarkan `router.put('/photo')`; POST akan dijawab 404

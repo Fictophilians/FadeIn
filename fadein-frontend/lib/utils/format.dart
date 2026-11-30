@@ -30,14 +30,8 @@ String formatRupiah(num nilai) {
 /// Ubah string tanggal backend menjadi [DateTime].
 ///
 /// Bagian jam (kalau ada) diabaikan supaya tidak terjadi pergeseran zona waktu.
-DateTime _parseTanggal(String tanggal) {
-  final bagian = tanggal.substring(0, 10).split('-');
-  return DateTime(
-    int.parse(bagian[0]),
-    int.parse(bagian[1]),
-    int.parse(bagian[2]),
-  );
-}
+DateTime _parseTanggal(String tanggal) =>
+    DateTime.parse(tanggal.substring(0, 10));
 
 /// Format tanggal ringkas.
 ///
@@ -63,18 +57,22 @@ String formatHari(String tanggal) {
   return DateFormat('EEEE', _lokale).format(date);
 }
 
-/// Tanggal hari ini menurut WIB, `YYYY-MM-DD`.
+/// Waktu sekarang menurut WIB.
 ///
 /// Backend memakai WIB untuk menolak tanggal/jam lampau, jadi klien memakai
 /// acuan yang sama walaupun perangkat berada di zona waktu lain.
+DateTime _sekarangWib() {
+  return DateTime.now().toUtc().add(const Duration(hours: 7));
+}
+
+/// Tanggal hari ini menurut WIB, `YYYY-MM-DD`.
 String tanggalHariIniWib() {
-  final wib = DateTime.now().toUtc().add(const Duration(hours: 7));
-  return wib.toIso8601String().substring(0, 10);
+  return _sekarangWib().toIso8601String().substring(0, 10);
 }
 
 /// Jam sekarang menurut WIB, `HH:mm`.
 String jamSekarangWib() {
-  final wib = DateTime.now().toUtc().add(const Duration(hours: 7));
+  final wib = _sekarangWib();
   return '${wib.hour.toString().padLeft(2, '0')}:'
       '${wib.minute.toString().padLeft(2, '0')}';
 }

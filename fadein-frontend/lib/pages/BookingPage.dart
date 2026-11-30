@@ -129,19 +129,10 @@ class _BookingPageState extends State<BookingPage> {
   }
 
   /// Tanggal hari ini menurut WIB, tanpa komponen jam.
-  static DateTime _tanggalHariIni() {
-    final hariIni = tanggalHariIniWib().split('-');
-    return DateTime(
-      int.parse(hariIni[0]),
-      int.parse(hariIni[1]),
-      int.parse(hariIni[2]),
-    );
-  }
+  static DateTime _tanggalHariIni() => DateTime.parse(tanggalHariIniWib());
 
-  static String _keStringTanggal(DateTime t) {
-    final b = t.toIso8601String().substring(0, 10).split('-');
-    return '${b[0]}-${b[1]}-${b[2]}';
-  }
+  static String _keStringTanggal(DateTime t) =>
+      t.toIso8601String().substring(0, 10);
 
   static String _namaHariSingkat(BahasaData t, DateTime tanggal) {
     return t.hariSingkat[tanggal.weekday - 1];

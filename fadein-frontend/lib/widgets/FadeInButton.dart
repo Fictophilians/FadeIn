@@ -61,7 +61,7 @@ class FadeInButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tombol = Opacity(
+    return Opacity(
       opacity: (onPressed == null && !isLoading) ? 0.4 : 1,
       child: SizedBox(
         height: 48,
@@ -84,8 +84,6 @@ class FadeInButton extends StatelessWidget {
         ),
       ),
     );
-
-    return tombol;
   }
 
   Widget _isi() {
